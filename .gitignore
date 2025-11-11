@@ -6,3 +6,8 @@ debug_*.py
 venv/
 data/projects/*/
 logs/*.log
+
+# 临时调试文件
+fix_*.py
+test.py
+test_*.json
