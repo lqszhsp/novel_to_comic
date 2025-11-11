@@ -1,0 +1,104 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  debug: false
+  reload: false
+  workers: 1
+comfyui:
+  url: http://192.168.1.101:8188
+  timeout: 300
+  max_retries: 3
+  retry_delay: 30
+  max_queue_size: 10
+generation:
+  model: flux1-kontext-dev-fp16
+  default_steps: 20
+  default_cfg_scale: 3.5
+  default_sampler: euler
+  default_scheduler: simple
+  default_size: null
+  width: 1024
+  height: 1024
+  character_sizes: null
+  full_body:
+  - 1024
+  - 1024
+  half_body:
+  - 768
+  - 1024
+  side_view:
+  - 768
+  - 1024
+  item_size:
+  - 512
+  - 512
+  scene_size:
+  - 1536
+  - 1024
+  max_concurrent_tasks: 3
+  max_batch_size: 5
+paths:
+  data_dir: data
+  projects_dir: data/projects
+  upload_dir: data/uploads
+  temp_dir: data/temp
+  logs_dir: logs
+files:
+  max_upload_size: 52428800
+  allowed_extensions:
+  - .txt
+  - .md
+  image_formats:
+  - .png
+  - .jpg
+  - .jpeg
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  file: logs/app.log
+  max_size: 10485760
+  backup_count: 5
+  console_output: true
+security:
+  allowed_origins:
+  - '*'
+  max_request_size: 104857600
+performance:
+  enable_cache: true
+  cache_size: 100
+  memory_threshold_mb: 1000
+  state_save_interval: 10
+  optimize_images: true
+  image_quality: 85
+  generate_thumbnails: true
+  thumbnail_size:
+  - 256
+  - 256
+llm:
+  provider: openai
+  base_url: https://ai.t8star.cn/v1
+  api_key: sk-M6BZHAr3nwmGoHS2FSdnfF7ebxZSRhKyl3MCUYbTKUB8nWV3
+  model: grok-4-fast-non-reasoning
+  max_tokens: 4000
+  temperature: 0.7
+  timeout: 60
+analysis:
+  min_scene_length: 100
+  max_panels_per_scene: 10
+  use_ai_analysis: true
+  chunk_size: 2000
+  max_characters: 20
+  max_items: 15
+  max_scenes: 30
+prompts:
+  quality_prefix: high quality, detailed, professional artwork
+  negative_prompt: low quality, blurry, distorted, bad anatomy, watermark, text
+  character: null
+  full_body: full body portrait, standing pose, whole body visible, white background
+  half_body: upper body portrait, waist up, front view, gradient background
+  side_view: side profile, 90 degree angle, neutral gray background
+  item: product photography style, floating on white background, centered composition,
+    high detail
+  scene: landscape photography, cinematic lighting, wide angle, atmospheric, no people
+  composition: maintaining the same visual style, preserving character appearance,
+    consistent lighting

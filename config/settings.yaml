@@ -1,0 +1,107 @@
+analysis:
+  chunk_size: 2000
+  max_characters: 20
+  max_items: 15
+  max_panels_per_scene: 10
+  max_scenes: 30
+  min_scene_length: 100
+  use_ai_analysis: true
+comfyui:
+  max_queue_size: 10
+  max_retries: 3
+  retry_delay: 30
+  timeout: 900
+  url: http://192.168.1.101:8188
+files:
+  allowed_extensions:
+  - .txt
+  - .md
+  image_formats:
+  - .png
+  - .jpg
+  - .jpeg
+  max_upload_size: 52428800
+generation:
+  default_cfg_scale: 3.5
+  default_sampler: euler
+  default_scheduler: simple
+  default_steps: 20
+  full_body:
+  - 1024
+  - 1024
+  half_body:
+  - 768
+  - 1024
+  height: 1024
+  item_size:
+  - 512
+  - 512
+  max_batch_size: 5
+  max_concurrent_tasks: 3
+  model: flux1-kontext-dev-fp16
+  scene_size:
+  - 1536
+  - 1024
+  side_view:
+  - 768
+  - 1024
+  width: 1024
+llm:
+  api_key: sk-M6BZHAr3nwmGoHS2FSdnfF7ebxZSRhKyl3MCUYbTKUB8nWV3
+  base_url: https://ai.t8star.cn/v1
+  max_tokens: 4000
+  model: grok-4-fast-non-reasoning
+  provider: openai
+  supports_json_mode: false
+  temperature: 0.7
+  timeout: 60
+logging:
+  backup_count: 5
+  console_output: true
+  file: logs/app.log
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  level: DEBUG
+  max_size: 10485760
+ollama:
+  base_url: http://localhost:11434
+  model: qwen3:14b
+  timeout: 90
+  use_for_quick_analysis: true
+paths:
+  data_dir: data
+  logs_dir: logs
+  projects_dir: data/projects
+  temp_dir: data/temp
+  upload_dir: data/uploads
+performance:
+  cache_size: 100
+  enable_cache: true
+  generate_thumbnails: true
+  image_quality: 85
+  memory_threshold_mb: 1000
+  optimize_images: true
+  state_save_interval: 10
+  thumbnail_size:
+  - 256
+  - 256
+prompts:
+  composition: maintaining the same visual style, preserving character appearance,
+    consistent lighting
+  full_body: full body portrait, standing pose, whole body visible, white background
+  half_body: upper body portrait, waist up, front view, gradient background
+  item: product photography style, floating on white background, centered composition,
+    high detail
+  negative_prompt: low quality, blurry, distorted, bad anatomy, watermark, text
+  quality_prefix: high quality, detailed, professional artwork
+  scene: landscape photography, cinematic lighting, wide angle, atmospheric, no people
+  side_view: side profile, 90 degree angle, neutral gray background
+security:
+  allowed_origins:
+  - '*'
+  max_request_size: 104857600
+server:
+  debug: false
+  host: 0.0.0.0
+  port: 8081
+  reload: false
+  workers: 1

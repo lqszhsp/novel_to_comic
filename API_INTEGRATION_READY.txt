@@ -1,0 +1,14 @@
+API集成准备完成
+
+已创建文件:
+- backend/api/routes_v2_patch.py (API补丁代码)
+
+新增接口:
+- /api/projects/{id}/analyze-v2 (V2重构版)
+- /api/projects/{id}/analyze-auto (智能选择)
+
+下一步:
+手动将routes_v2_patch.py的内容整合到routes.py
+
+测试:
+curl -X POST http://localhost:8080/api/projects/{id}/analyze-v2
