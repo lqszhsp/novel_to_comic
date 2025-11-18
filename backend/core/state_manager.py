@@ -68,7 +68,7 @@ class StateManager:
             project_id=self.project_id,
             created_at=now,
             last_updated=now,
-            current_stage="analysis",
+            current_stage="project_creation",
         )
         self.save_state(state)
         logger.info(f"初始状态已创建: {self.project_id}")

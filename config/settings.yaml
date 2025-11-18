@@ -6,12 +6,20 @@ analysis:
   max_scenes: 30
   min_scene_length: 100
   use_ai_analysis: true
+  anti_cutting:
+    enabled: true
+    max_extension: 500
+  analyzer_version: v2_refactored  # v2_refactored支持回调函数，队列模式必需
+  default_analysis_mode:   # 空值则默认使用队列模式，可填写: queue, background_task 等
+  streaming_mode: true
+  use_redis: auto  # auto: 队列模式自动启用Redis，V2模式使用内存；true/false: 手动控制
 comfyui:
   max_queue_size: 10
   max_retries: 3
   retry_delay: 30
   timeout: 900
   url: http://192.168.1.101:8188
+  input_dir: /AI2/comfyui/input
 files:
   allowed_extensions:
   - .txt
@@ -84,24 +92,46 @@ performance:
   thumbnail_size:
   - 256
   - 256
-prompts:
-  composition: maintaining the same visual style, preserving character appearance,
-    consistent lighting
-  full_body: full body portrait, standing pose, whole body visible, white background
-  half_body: upper body portrait, waist up, front view, gradient background
-  item: product photography style, floating on white background, centered composition,
-    high detail
-  negative_prompt: low quality, blurry, distorted, bad anatomy, watermark, text
-  quality_prefix: high quality, detailed, professional artwork
-  scene: landscape photography, cinematic lighting, wide angle, atmospheric, no people
-  side_view: side profile, 90 degree angle, neutral gray background
 security:
   allowed_origins:
   - '*'
   max_request_size: 104857600
 server:
-  debug: false
+  debug: true
   host: 0.0.0.0
   port: 8081
   reload: false
   workers: 1
+prompt_debug:
+  enabled: true
+  log_level: DEBUG
+  log_api_calls: true
+  log_queue_operations: true
+  log_template_selection: true
+  log_prompt_generation: true
+  log_file_operations: true
+llm_manager:
+  default_provider: ollama
+  auto_fallback: true
+  modules:
+    quick_identify:
+      provider: ollama
+      model: qwen3:14b
+      api_key: null
+    detailed_describe:
+      provider: remote
+      model: grok-4-fast-non-reasoning
+      api_key: null
+    panel_planning:
+      provider: remote
+      model: grok-4-fast-non-reasoning
+      api_key: null
+    relationship_analysis:
+      provider: remote
+      model: grok-4-fast-non-reasoning
+      api_key: null
+llm_cache:
+  enabled: true
+  memory_max_size: 1000
+  redis_url: null
+  redis_ttl: 86400
